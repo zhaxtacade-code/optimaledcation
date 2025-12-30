@@ -36,8 +36,8 @@ export function Features() {
     <section id="programs" className="container mx-auto px-6 py-32 border-t border-border/50">
       <div className="max-w-4xl mb-20">
         <p className="text-sm font-bold tracking-widest text-primary uppercase mb-4">About Us</p>
-        <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-          Optimal Education Network is a young and energetic global platform empowering people through educational tools, career counseling, and corporate training resources.
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
+          optimal education network is a young and energetic global platform empowering people through educational tools, career counseling, and corporate training resources.
         </h2>
       </div>
 
