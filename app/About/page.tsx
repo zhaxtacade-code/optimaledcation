@@ -1,44 +1,21 @@
-// app/about/page.tsx
 import React from "react";
+import Link from "next/link";
+import { BrightCastLogo } from "@/components/logo";
+import { ShieldCheck, Compass, Sparkles, Award, ArrowRight } from "lucide-react";
 
 export default function AboutPage() {
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Skitbit International",
-    url: "https://theskitbit.com",
-    logo: "https://theskitbit.com/logo.png",
+    name: "Bright Cast Agency",
+    url: "https://brightcastagency.com",
+    logo: "https://brightcastagency.com/bright-cast-logo.png",
     description:
-      "Skitbit International is a 3D product animation agency serving clients in Miami, Los Angeles, New York, Canada, and the UK.",
-    sameAs: [
-      "https://www.instagram.com/skitbit",
-      "https://www.linkedin.com/company/skitbit",
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Miami",
-      addressRegion: "FL",
-      addressCountry: "US",
-    },
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: "+1-555-555-5555",
-        contactType: "customer service",
-      },
-    ],
-    areaServed: [
-      { "@type": "Place", name: "Miami" },
-      { "@type": "Place", name: "Los Angeles" },
-      { "@type": "Place", name: "New York" },
-      { "@type": "Place", name: "Canada" },
-      { "@type": "Place", name: "United Kingdom" },
-    ],
+      "Bright Cast Agency is a premier strategic guidance and liquid-glass digital agency serving leaders worldwide.",
   };
 
   return (
     <>
-      {/* SEO Schema for Google + LLMs */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -46,71 +23,73 @@ export default function AboutPage() {
         }}
       />
 
-      {/* Hero Section */}
-      <section className="relative bg-black text-white py-20 px-6 md:px-12 lg:px-20 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold mb-6">
-          About Skitbit International
-        </h1>
-        <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-80">
-          Pioneering the future of 3D product animation for global brands.
-        </p>
-      </section>
-
-      {/* Feature Grid */}
-      <section className="py-16 bg-neutral-900 text-white px-6 md:px-12 lg:px-20">
-        <div className="grid gap-12 md:grid-cols-3">
-          {[
-            {
-              title: "3D Product Animation",
-              desc: "Photo-realistic animations that showcase your products in stunning detail.",
-            },
-            {
-              title: "Global Reach",
-              desc: "Serving Miami, LA, New York, Canada, and the UK with world-class visuals.",
-            },
-            {
-              title: "Cutting-edge Technology",
-              desc: "Using the latest rendering engines and motion design tools.",
-            },
-            {
-              title: "Brand Storytelling",
-              desc: "Helping brands communicate their vision through immersive 3D visuals.",
-            },
-            {
-              title: "Collaborative Workflow",
-              desc: "Work directly with our creative team for maximum efficiency.",
-            },
-            {
-              title: "SEO & Marketing Focus",
-              desc: "Optimized content to enhance your visibility on search engines.",
-            },
-          ].map((feature, index) => (
-            <div
-              key={index}
-              className="bg-neutral-800 p-6 rounded-2xl shadow-lg hover:scale-105 transform transition-all duration-300"
-            >
-              <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-              <p className="opacity-80">{feature.desc}</p>
+      <main className="min-h-screen bg-[#07080e] text-white py-24 px-6 md:px-12 lg:px-20">
+        <div className="max-w-5xl mx-auto space-y-16">
+          {/* Header */}
+          <div className="flex flex-col items-center text-center space-y-6">
+            <BrightCastLogo size="lg" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-bold tracking-widest uppercase">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>ABOUT BRIGHT CAST AGENCY</span>
             </div>
-          ))}
-        </div>
-      </section>
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
+              Illuminating Leadership &{" "}
+              <span className="bg-gradient-to-r from-amber-300 to-yellow-500 bg-clip-text text-transparent italic font-serif">
+                Strategic Growth
+              </span>
+            </h1>
+            <p className="text-slate-300 text-lg max-w-2xl">
+              We empower visionary leaders and organizations with unyielding strategy, high-prestige positioning, and liquid-glass digital experiences.
+            </p>
+          </div>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-black text-center text-white px-6">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6">
-          Ready to Elevate Your Brand?
-        </h2>
-        <p className="text-lg opacity-80 mb-8">
-          Let Skitbit International bring your products to life.
-        </p>
-        <a
-          href="/contact"
-          className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-neutral-200 transition-all"
-        >
-          Get in Touch
-        </a>
-      </section>
+          {/* Pillars */}
+          <div className="grid gap-8 md:grid-cols-3">
+            {[
+              {
+                icon: Compass,
+                title: "Visionary Guidance",
+                desc: "High-conviction executive advisory aligning board governance with market opportunity.",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Unquestioned Trust",
+                desc: "Insulating brand reputation and cultivating stakeholder confidence across global markets.",
+              },
+              {
+                icon: Award,
+                title: "Hot Digital Engineering",
+                desc: "Architecting hyper-responsive, modern liquid-glass web applications built for peak impact.",
+              },
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={i}
+                  className="bg-slate-900/60 backdrop-blur-xl p-8 rounded-3xl border border-white/10 hover:border-amber-400/40 transition-all duration-300 space-y-4"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                  <p className="text-slate-300 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* CTA */}
+          <div className="text-center pt-8">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-black font-bold shadow-lg shadow-amber-500/20 hover:scale-105 transition-all"
+            >
+              <span>Back to Agency Home</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
+        </div>
+      </main>
     </>
   );
 }

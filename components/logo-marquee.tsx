@@ -1,74 +1,112 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import React from "react"
 import Image from "next/image"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { ArrowRight, Sparkles } from "lucide-react"
 
 export function LogoMarquee() {
-  const [isPaused, setIsPaused] = useState(false)
-
-  const logos = [
-    { name: "University of Cyberjaya", image: "/cyberjaya.png" },
-    { name: "Alfa University College", image: "/alfa-university-college-logo-removebg-preview.png" },
-    { name: "MMU Multimedia University", image: "/mmu.png" },
-    { name: "MAHSA University", image: "/mahsa.png" },
-    { name: "SEGi University & Colleges", image: "/ea-inst-logo-segi-university-colleges.webp" },
-    { name: "Infrastructure University Kuala Lumpur", image: "/iukl-university.webp" },
-    { name: "UNIMY - University Malaysia of Computer Science & Engineering", image: "/university-malaysia-of-computer-science-and-engineering-unimy-removebg-preview.png" },
-    { name: "UiTM - Universiti Teknologi MARA", image: "/UiTM-logo-1-1024x432_sunxs6.png" },
-    { name: "HELP University", image: "/HELP-University-Logo-Vector.svg--300x138.png" },
+  const universityPartners = [
+    {
+      name: "ALFA University College",
+      logo: "/alfa-university-college-logo-removebg-preview.png",
+      alt: "ALFA University College",
+    },
+    {
+      name: "Multimedia University (MMU)",
+      logo: "/mmu.png",
+      alt: "MMU Multimedia University",
+    },
+    {
+      name: "MAHSA University",
+      logo: "/mahsa.png",
+      alt: "MAHSA University",
+    },
+    {
+      name: "SEGi University & Colleges",
+      logo: "/ea-inst-logo-segi-university-colleges.webp",
+      alt: "SEGi University & Colleges",
+    },
+    {
+      name: "Infrastructure University Kuala Lumpur",
+      logo: "/iukl-university.webp",
+      alt: "Infrastructure University Kuala Lumpur (IUKL)",
+    },
+    {
+      name: "UNIMY University",
+      logo: "/university-malaysia-of-computer-science-and-engineering-unimy-removebg-preview.png",
+      alt: "University Malaysia of Computer Science & Engineering (UNIMY)",
+    },
+    {
+      name: "Universiti Teknologi MARA (UiTM)",
+      logo: "/UiTM-logo-1-1024x432_sunxs6.png",
+      alt: "Universiti Teknologi MARA",
+    },
+    {
+      name: "University Cyberjaya",
+      logo: "/cyberjaya.png",
+      alt: "University Cyberjaya",
+    },
+    {
+      name: "HELP University",
+      logo: "/HELP-University-Logo-Vector.svg--300x138.png",
+      alt: "HELP University",
+    },
   ]
 
-  const LogoCard = ({ logo }: { logo: any }) => (
-    <div className="flex-shrink-0 mx-4">
-      <div className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-3xl bg-white border-2 border-neutral-200 flex items-center justify-center overflow-hidden p-4 hover:border-lime-400 hover:shadow-2xl hover:shadow-lime-400/20 hover:scale-105 transition-all duration-300 shadow-lg">
-        <div className="relative w-full h-full">
-          <Image
-            src={logo.image || "/placeholder.svg"}
-            alt={logo.name}
-            fill
-            className="object-contain"
-            sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 128px"
-          />
-        </div>
-      </div>
-    </div>
-  )
-
   return (
-    <section className="py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-neutral-100 via-neutral-50 to-neutral-100">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="flex flex-col items-center justify-between mb-12 sm:flex-row sm:items-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-neutral-900 sm:text-5xl text-center sm:text-left">
-            Our <span className="text-lime-500">Partners</span>
-          </h2>
+    <section className="py-20 relative bg-[#07080e] border-y border-white/10 overflow-hidden">
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Header matching user's requested style */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-widest mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>GLOBAL ACADEMIC NETWORK</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+              Our <span className="text-lime-400 bg-gradient-to-r from-lime-400 to-amber-400 bg-clip-text text-transparent">Partners</span>
+            </h2>
+          </div>
+
           <Button
+            asChild
             variant="outline"
-            className="mt-4 sm:mt-0 liquid-glass hover:liquid-glass-enhanced text-neutral-700 border-neutral-300 bg-white/80 hover:bg-white"
+            className="rounded-xl border-white/20 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-2.5 backdrop-blur-md"
           >
-            Learn More
+            <a href="#partnerships" className="flex items-center gap-2 text-xs">
+              <span>Learn More</span>
+              <ArrowRight className="w-4 h-4 text-lime-400" />
+            </a>
           </Button>
         </div>
+      </div>
 
-        {/* Single Row Logo Marquee */}
-        <div 
-          className="relative"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_5%,white_95%,transparent)]">
+      {/* Marquee Slider with White Cards matching user's reference image */}
+      <div className="relative w-full overflow-hidden py-4">
+        {/* Shadow Fades */}
+        <div className="absolute top-0 left-0 bottom-0 w-24 bg-gradient-to-r from-[#07080e] to-transparent z-10 pointer-events-none" />
+        <div className="absolute top-0 right-0 bottom-0 w-24 bg-gradient-to-l from-[#07080e] to-transparent z-10 pointer-events-none" />
+
+        <div className="flex w-max animate-scroll-right gap-6 items-center px-4">
+          {[...universityPartners, ...universityPartners].map((partner, index) => (
             <div
-              className="flex animate-scroll-right whitespace-nowrap"
-              style={{
-                animationPlayState: isPaused ? "paused" : "running",
-              }}
+              key={index}
+              className="flex-shrink-0 w-52 h-32 rounded-2xl bg-white p-4 flex items-center justify-center border border-white/20 shadow-[0_10px_30px_rgba(255,255,255,0.08)] hover:shadow-[0_15px_35px_rgba(132,204,22,0.25)] hover:scale-105 transition-all duration-300 group"
             >
-              {[...logos, ...logos, ...logos, ...logos].map((logo, index) => (
-                <LogoCard key={`logo-${index}`} logo={logo} />
-              ))}
+              <div className="relative w-full h-full flex items-center justify-center">
+                <Image
+                  src={partner.logo}
+                  alt={partner.alt}
+                  fill
+                  className="object-contain p-2 group-hover:scale-110 transition-transform duration-300"
+                  sizes="200px"
+                  priority={index < 8}
+                />
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

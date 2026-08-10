@@ -1,18 +1,32 @@
 import type React from "react"
 import "./globals.css"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Inter, Playfair_Display } from "next/font/google"
 import Script from "next/script"
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Analytics } from "@vercel/analytics/react"
+import { LanguageProvider } from "@/context/language-context"
 
-const inter = Inter({ subsets: ["latin"], display: "swap" })
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" })
+const playfair = Playfair_Display({ subsets: ["latin"], display: "swap", variable: "--font-serif" })
 
 export const metadata: Metadata = {
-  title: "Optimal Education Network | Cultivate your Dreams",
+  title: "Bright Cast Agency | Visionary Leadership & Strategic Growth",
   description:
-    "Empowering learners through the Optimal Education Network. Cultivate your dreams with our comprehensive educational services and global reach.",
-  generator: "v0.app",
+    "Bright Cast Agency is a premier global agency empowering brands, enterprises, and visionary leaders with strategic guidance, hot liquid-glass digital experiences, and high-impact media casting.",
+  keywords: [
+    "Bright Cast Agency",
+    "Leadership Agency",
+    "Strategic Guidance",
+    "Executive Advisory",
+    "Digital Experience Agency",
+    "Brand Casting",
+  ],
+  authors: [{ name: "Bright Cast Agency" }],
+  openGraph: {
+    title: "Bright Cast Agency | Visionary Leadership & Strategic Growth",
+    description:
+      "Illuminate your brand's future with elite guidance, liquid-glass digital platforms, and transformative leadership solutions.",
+    images: ["/bright-cast-logo.png"],
+  },
 }
 
 export default function RootLayout({
@@ -21,68 +35,27 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.className + " scroll-smooth"}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable} dark scroll-smooth`}>
       <head>
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
         />
 
-        {/* Font Preload */}
-        <link
-          rel="preload"
-          href="/fonts/Inter.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-          fetchPriority="high"
-        />
-
-        {/* Dynamic Favicon Script */}
-        <Script id="dynamic-favicon" strategy="beforeInteractive">
-          {`
-            function updateFavicon() {
-              const darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-              const faviconHref = darkMode ? '/icons/skitbit-white.svg' : '/icons/favicon-dark.svg';
-              let link = document.querySelector("link[rel~='icon']");
-              if (!link) {
-                link = document.createElement('link');
-                link.rel = 'icon';
-                document.getElementsByTagName('head')[0].appendChild(link);
-              }
-              link.href = faviconHref;
-            }
-            updateFavicon();
-            // Listen for changes in theme
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateFavicon);
-          `}
-        </Script>
-
-        {/* Google Tag Manager (deferred) */}
-        <Script id="gtm-script" strategy="lazyOnload">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','GTM-NFLHXXGK');`}
-        </Script>
-
-        {/* Google Analytics (deferred) */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-W6LV22900R" strategy="lazyOnload" />
-        <Script id="gtag-init" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-W6LV22900R');
-          `}
-        </Script>
+        {/* Dynamic Favicon */}
+        <link rel="icon" href="/bright-cast-logo.png" />
       </head>
-      <body className="bg-background">
-        <div className="relative z-10">{children}</div>
-        {/* Vercel Speed Insights and Analytics components */}
-        <SpeedInsights />
-        <Analytics />
+      <body className="bg-[#07080e] text-slate-100 antialiased selection:bg-amber-500 selection:text-black min-h-screen">
+        <LanguageProvider>
+          {/* Glowing Background Ambient Orbs */}
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+            <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[140px] animate-pulse-slow" />
+            <div className="absolute top-1/3 -right-40 w-[650px] h-[650px] bg-cyan-500/10 rounded-full blur-[160px] animate-pulse-slow" />
+            <div className="absolute -bottom-40 left-1/4 w-[700px] h-[700px] bg-purple-600/10 rounded-full blur-[180px]" />
+          </div>
+
+          <div className="relative z-10">{children}</div>
+        </LanguageProvider>
       </body>
     </html>
   )

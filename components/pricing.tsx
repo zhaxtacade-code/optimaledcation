@@ -1,71 +1,122 @@
 "use client"
 
+import React from "react"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
+import { Shield, Award, Linkedin, Mail, Compass, Star } from "lucide-react"
+import { useLanguage } from "@/context/language-context"
 
-type PersonInfo = {
+type ExecutiveMember = {
   name: string
   role: string
+  specialty: string
   description: string
   image: string
+  credentials: string[]
 }
 
-const people: PersonInfo[] = [
-  {
-    name: "Faysal Xuseen Mire",
-    role: "Director Group Public Relations, Golis Telecom",
-    description: "More than 26 years working experience in Corporate industry. Started his career in Dahabshiil Badhan managing cash and remittance activities. Joined Golis Telecom Somalia, the largest Telecom in Somalia as site Manager in 2003. Currently Director Group Public Relations of Golis Telecom. Completed Masters of Business Administration and Masters of Education.",
-    image: "/Faysal Xuseen Mire.jpeg",
-  },
-  {
-    name: "Dr. Salah Adam Khalifah Idris",
-    role: "Lecturer, SIMAD University",
-    description: "Researcher, trainer and lecturer with more than 22 years of experience in Education. Besides teaching, Dr. Salah Adam Khalifah Idris is also a corporate Trainer with experience in both corporate and education fields. Currently working as Lecturer in SIMAD University.",
-    image: "/SALAH_ADAM_KHALIFAH_IDRIS-removebg-preview.png",
-  },
-  {
-    name: "Dr. Abdullahi Abdi Shabel",
-    role: "Managing Partner, Raa'id Law Firm",
-    description: "Seasoned legal scholar and professional with extensive experience in law, education, and human resource management. Holds a Ph.D. in Law from the International University of Africa, with a focus on criminal responsibility for administrative corruption in Somali law. Over two decades of experience in leadership roles, including as Legal Office Director and Human Resource Director at Golis Telecom Somalia, and as a lecturer and Board of Trustees member at East Africa University.",
-    image: "/Dr._ABDULLAHI_ABDI_SHABEL-removebg-preview.png",
-  },
-]
-
 export function Pricing() {
+  const { t } = useLanguage()
+
+  const leadershipBoard: ExecutiveMember[] = [
+    {
+      name: "Mohamed Mohamud Gure",
+      role: t("founder_role"),
+      specialty: t("founder_specialty"),
+      description: t("founder_desc"),
+      image: "/mahir-gure.png",
+      credentials: [
+        t("leadership_badge"),
+        t("founder_role"),
+        t("founder_specialty"),
+        t("hero_badge"),
+      ],
+    },
+  ]
+
   return (
-    <section id="team" className="py-16 sm:py-20 bg-gradient-to-b from-neutral-50 via-white to-neutral-50">
-      <div className="container mx-auto px-4">
-        {/* Section Title */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-extrabold tracking-tight text-neutral-900 sm:text-5xl mb-4">
-            Our <span className="text-lime-500">Team</span>
+    <section id="leadership" className="py-28 relative bg-[#07080e] border-t border-white/10">
+      {/* Glow Orbs */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-amber-500/10 blur-[160px] rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <p className="text-xs font-bold tracking-[0.25em] text-amber-400 uppercase mb-3 flex items-center justify-center gap-2">
+            <Shield className="w-4 h-4 text-amber-400" />
+            <span>{t("leadership_badge")}</span>
+          </p>
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            {t("leadership_title")}
           </h2>
-          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-            Meet our team of experts
+          <p className="text-slate-300 text-lg mt-4">
+            {t("leadership_sub")}
           </p>
         </div>
 
-        {/* People Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {people.map((person, index) => (
+        {/* Executive Card */}
+        <div className="max-w-2xl mx-auto">
+          {leadershipBoard.map((person, index) => (
             <Card
               key={index}
-              className="bg-white rounded-2xl overflow-hidden border border-neutral-200 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className="bg-slate-900/60 backdrop-blur-2xl rounded-3xl overflow-hidden border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:border-amber-400/50 transition-all duration-500 group flex flex-col justify-between"
             >
-              <div className="relative w-full h-80 bg-white overflow-hidden flex items-center justify-center">
-                <Image
-                  src={person.image}
-                  alt={person.name}
-                  fill
-                  className={index === 1 ? "object-contain" : "object-cover object-top"}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                />
+              <div>
+                {/* Executive Circular Photo Frame */}
+                <div className="relative w-full py-10 bg-gradient-to-b from-slate-900 via-[#0a0d1a] to-[#0c0f1c] overflow-hidden flex items-center justify-center">
+                  <div className="absolute inset-0 bg-radial-gradient from-amber-500/15 via-transparent to-transparent opacity-80" />
+
+                  <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-amber-400/50 shadow-[0_0_50px_rgba(245,158,11,0.35)] group-hover:border-amber-300 transition-all duration-500">
+                    <Image
+                      src={person.image}
+                      alt={person.name}
+                      fill
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                  </div>
+                </div>
+
+                <CardContent className="p-8 space-y-5">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-[10px] font-bold text-amber-300 uppercase tracking-widest mb-3">
+                      <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                      <span>{person.specialty}</span>
+                    </span>
+                    <h3 className="text-3xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
+                      {person.name}
+                    </h3>
+                    <p className="text-sm font-semibold text-cyan-400 mt-1 uppercase tracking-wider">
+                      {person.role}
+                    </p>
+                  </div>
+
+                  <p className="text-slate-300 text-base leading-relaxed">
+                    {person.description}
+                  </p>
+
+                  {/* Credentials Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 border-t border-white/10">
+                    {person.credentials.map((cred, idx) => (
+                      <div key={idx} className="flex items-center gap-2.5 text-xs font-medium text-slate-200">
+                        <Award className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                        <span>{cred}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
               </div>
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">{person.name}</h3>
-                <p className="text-lime-600 font-semibold mb-4 text-sm sm:text-base">{person.role}</p>
-                <p className="text-neutral-600 leading-relaxed text-sm sm:text-base">{person.description}</p>
-              </CardContent>
+
+              {/* Card Footer Action */}
+              <div className="px-8 pb-8 pt-2">
+                <a
+                  href="#contact"
+                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-slate-950 text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(245,158,11,0.3)] hover:shadow-[0_0_35px_rgba(245,158,11,0.5)]"
+                >
+                  <Mail className="w-4 h-4 text-slate-950" />
+                  <span>{t("founder_cta")}</span>
+                </a>
+              </div>
             </Card>
           ))}
         </div>
